@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyStay - Booking</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="booking-container">
+        <div class="booking-details">
+            <button class="back-btn" onclick="window.location.href='index.html'">← Back to Rooms</button>
+            <h1>🛏 Book Your Stay</h1>
+            <div class="room-info">
+                <h2 id="room-name"></h2>
+                <p><strong>📍 Address:</strong> <span id="room-address"></span></p>
+                <p><strong>🏢 City:</strong> <span id="room-city"></span></p>
+
+                <div class="amenities">
+                    <span class="amenity">📶 WiFi</span>
+                    <span class="amenity">❄️ AC</span>
+                    <span class="amenity">🍽️ Food</span>
+                </div>
+            </div>
+
+        <label><input type="radio" name="booking-type" value="hourly" checked> Book Per Hour</label>
+        <label><input type="radio" name="booking-type" value="family"> Family Pack</label>
+
+        <div id="hourly-options">
+            <label>Hours: <input type="number" id="hours" min="1" max="24" value="1"></label>
+            <p>Price: ₹<span id="hourly-price"></span></p>
+        </div>
+
+        <div id="family-options" style="display:none;">
+            <p>Fixed Price: ₹<span id="family-price"></span></p>
+            <p>Stay Duration: <span id="stay-duration"></span> hours</p>
+        </div>
+
+            <div class="booking-actions" style="display: flex; gap: 10px;">
+                <button onclick="confirmBooking()">💳 Pay Now</button>
+                <button onclick="getDirections()" style="background: #28a745;">🧭 Get Directions</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script-simple.js"></script>
+</body>
+</html>

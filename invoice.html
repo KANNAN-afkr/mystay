@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyStay - Invoice</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .invoice-container {
+            max-width: 800px;
+            margin: 20px auto;
+            background: white;
+            border: 1px solid #e2e8f0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .invoice-header {
+            background: #1a365d;
+            color: white;
+            padding: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .company-info h1 {
+            margin: 0;
+            font-size: 2rem;
+            font-weight: 600;
+        }
+        
+        .company-info p {
+            margin: 5px 0;
+            opacity: 0.9;
+        }
+        
+        .invoice-number {
+            text-align: right;
+        }
+        
+        .invoice-number h2 {
+            margin: 0;
+            font-size: 1.5rem;
+            color: #ffd700;
+        }
+        
+        .invoice-details {
+            padding: 30px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        
+        .bill-to, .booking-info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #3182ce;
+        }
+        
+        .bill-to h3, .booking-info h3 {
+            margin: 0 0 15px 0;
+            color: #1a365d;
+            font-size: 1.1rem;
+        }
+        
+        .bill-to p, .booking-info p {
+            margin: 8px 0;
+            color: #4a5568;
+        }
+        
+        .booking-summary {
+            padding: 0 30px;
+        }
+        
+        .summary-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        .summary-table th {
+            background: #edf2f7;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            color: #2d3748;
+            border-bottom: 2px solid #cbd5e0;
+        }
+        
+        .summary-table td {
+            padding: 15px;
+            border-bottom: 1px solid #e2e8f0;
+            color: #4a5568;
+        }
+        
+        .total-row {
+            background: #f7fafc;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .total-row td {
+            color: #1a365d;
+            border-top: 2px solid #3182ce;
+        }
+        
+        .payment-info {
+            background: #e6fffa;
+            padding: 20px 30px;
+            border-top: 1px solid #e2e8f0;
+        }
+        
+        .payment-status {
+            display: inline-block;
+            background: #38a169;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .invoice-footer {
+            background: #f8f9fa;
+            padding: 20px 30px;
+            border-top: 1px solid #e2e8f0;
+            text-align: center;
+            color: #718096;
+            font-size: 14px;
+        }
+        
+        .print-btn {
+            background: #3182ce;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            margin: 20px;
+        }
+        
+        .print-btn:hover {
+            background: #2c5aa0;
+        }
+        
+        @media print {
+            .print-btn { display: none; }
+            .invoice-container { box-shadow: none; margin: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="invoice-container">
+        <!-- Invoice Header -->
+        <div class="invoice-header">
+            <div class="company-info">
+                <h1>🏠 MyStay</h1>
+                <p>Professional Room Booking Platform</p>
+                <p>Email: support@mystay.com | Phone: +91-9876543210</p>
+                <p>GST No: 29ABCDE1234F1Z5</p>
+            </div>
+            <div class="invoice-number">
+                <h2>INVOICE</h2>
+                <p id="invoice-num">#MS-2024-001</p>
+                <p id="invoice-date">Date: Jan 15, 2024</p>
+            </div>
+        </div>
+        
+        <!-- Invoice Details -->
+        <div class="invoice-details">
+            <div class="bill-to">
+                <h3>📧 Bill To:</h3>
+                <p><strong id="customer-name">Guest Customer</strong></p>
+                <p id="customer-email">guest@demo.com</p>
+                <p id="customer-phone">+91-9876543210</p>
+                <p>Booking ID: <span id="booking-ref">#MS123456</span></p>
+            </div>
+            
+            <div class="booking-info">
+                <h3>🏨 Booking Details:</h3>
+                <p><strong id="room-name-invoice">Room Name</strong></p>
+                <p id="room-location">Location</p>
+                <p>Check-in: <span id="checkin-time">Jan 15, 2024 2:00 PM</span></p>
+                <p>Check-out: <span id="checkout-time">Jan 15, 2024 6:00 PM</span></p>
+                <p>Duration: <span id="stay-duration">4 hours</span></p>
+            </div>
+        </div>
+        
+        <!-- Booking Summary -->
+        <div class="booking-summary">
+            <table class="summary-table">
+                <thead>
+                    <tr>
+                        <th>Description</th>
+                        <th>Duration</th>
+                        <th>Rate</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td id="service-desc">Room Booking (Hourly)</td>
+                        <td id="service-duration">4 hours</td>
+                        <td id="service-rate">₹200/hour</td>
+                        <td id="service-amount">₹800</td>
+                    </tr>
+                    <tr>
+                        <td>Platform Fee</td>
+                        <td>-</td>
+                        <td>₹50</td>
+                        <td>₹50</td>
+                    </tr>
+                    <tr>
+                        <td>GST (18%)</td>
+                        <td>-</td>
+                        <td>18%</td>
+                        <td id="gst-amount">₹153</td>
+                    </tr>
+                    <tr class="total-row">
+                        <td colspan="3"><strong>Total Amount</strong></td>
+                        <td><strong id="total-amount">₹1,003</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Payment Info -->
+        <div class="payment-info">
+            <p><strong>Payment Status:</strong> <span class="payment-status">✅ PAID</span></p>
+            <p><strong>Payment Method:</strong> Online Payment</p>
+            <p><strong>Transaction ID:</strong> TXN123456789</p>
+        </div>
+        
+        <!-- Footer -->
+        <div class="invoice-footer">
+            <p><strong>Terms & Conditions:</strong></p>
+            <p>• Check-in time is flexible as per booking • Cancellation allowed up to 2 hours before check-in</p>
+            <p>• Valid ID proof required at check-in • No smoking/alcohol allowed in premises</p>
+            <p><strong>Thank you for choosing MyStay! For support, contact: support@mystay.com</strong></p>
+        </div>
+    </div>
+    
+    <div style="text-align: center;">
+        <button class="print-btn" onclick="window.print()">🖨️ Print Invoice</button>
+        <button class="print-btn" onclick="window.location.href='index.html'" style="background: #38a169;">🏠 Back to Home</button>
+    </div>
+    
+    <script>
+        // Populate invoice with booking data
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            
+            // Generate invoice number and date
+            const invoiceNum = '#MS-' + new Date().getFullYear() + '-' + String(Math.floor(Math.random() * 9999) + 1).padStart(4, '0');
+            const invoiceDate = new Date().toLocaleDateString('en-IN', { 
+                year: 'numeric', month: 'short', day: 'numeric' 
+            });
+            
+            document.getElementById('invoice-num').textContent = invoiceNum;
+            document.getElementById('invoice-date').textContent = 'Date: ' + invoiceDate;
+            
+            // Populate booking details
+            const bookingData = {
+                name: urlParams.get('name') || 'Sample Room',
+                address: urlParams.get('address') || 'Sample Address',
+                city: urlParams.get('city') || 'Sample City',
+                type: urlParams.get('type') || 'hourly',
+                hours: urlParams.get('hours') || '4',
+                price: urlParams.get('price') || '800',
+                bookingId: urlParams.get('bookingId') || '#MS123456'
+            };
+            
+            // Calculate times
+            const checkIn = new Date();
+            const checkOut = new Date(checkIn.getTime() + (parseInt(bookingData.hours) * 60 * 60 * 1000));
+            
+            // Update invoice details
+            document.getElementById('booking-ref').textContent = bookingData.bookingId;
+            document.getElementById('room-name-invoice').textContent = bookingData.name;
+            document.getElementById('room-location').textContent = bookingData.address + ', ' + bookingData.city;
+            document.getElementById('checkin-time').textContent = checkIn.toLocaleString('en-IN');
+            document.getElementById('checkout-time').textContent = checkOut.toLocaleString('en-IN');
+            document.getElementById('stay-duration').textContent = bookingData.hours + ' hours';
+            
+            // Calculate amounts
+            const baseAmount = parseInt(bookingData.price);
+            const platformFee = 50;
+            const subtotal = baseAmount + platformFee;
+            const gstAmount = Math.round(subtotal * 0.18);
+            const totalAmount = subtotal + gstAmount;
+            
+            // Update amounts
+            document.getElementById('service-desc').textContent = `Room Booking (${bookingData.type === 'hourly' ? 'Hourly' : 'Family Pack'})`;
+            document.getElementById('service-duration').textContent = bookingData.hours + ' hours';
+            document.getElementById('service-rate').textContent = '₹' + Math.round(baseAmount / parseInt(bookingData.hours)) + '/hour';
+            document.getElementById('service-amount').textContent = '₹' + baseAmount;
+            document.getElementById('gst-amount').textContent = '₹' + gstAmount;
+            document.getElementById('total-amount').textContent = '₹' + totalAmount.toLocaleString('en-IN');
+        });
+    </script>
+</body>
+</html>

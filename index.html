@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyStay - Room Booking Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>🏠 MyStay - Find a Room</h1>
+        <div class="header-controls">
+            <input type="text" id="search-city" class="search-bar" placeholder="Try: Mumbai Worli, Chennai Adyar, Bangalore Koramangala..." list="search-suggestions">
+            <datalist id="search-suggestions">
+                <option value="Mumbai Worli">
+                <option value="Mumbai Bandra">
+                <option value="Mumbai Andheri">
+                <option value="Chennai Adyar">
+                <option value="Chennai T.Nagar">
+                <option value="Chennai Marina">
+                <option value="Bangalore Koramangala">
+                <option value="Bangalore Whitefield">
+                <option value="Bangalore Indiranagar">
+                <option value="Coimbatore BK Pudur">
+                <option value="Coimbatore Gandhipuram">
+                <option value="Delhi CP">
+            </datalist>
+            <button class="search-button" onclick="searchRooms()">🔍 Search</button>
+            <button class="location-button" onclick="findNearbyRooms()" id="location-btn">📍 Near Me</button>
+            <button class="login-button" onclick="window.location.href='login.html'">👤 Login</button>
+        </div>
+        
+        <div class="filter-section" id="filter-section" style="display:none;">
+            <p>📍 Found your location! Showing rooms within 8km</p>
+            <button onclick="showAllRooms()" class="clear-filter-btn">❌ Show All Rooms</button>
+        </div>
+        
+        <div class="demo-section">
+            <p>🎯 <strong>Demo:</strong> Test location features</p>
+            <button onclick="setDemoLocation('coimbatore')" class="demo-btn">📍 Set Coimbatore (Your Area)</button>
+            <button onclick="setDemoLocation('delhi')" class="demo-btn">📍 Set Delhi as Location</button>
+            <button onclick="setDemoLocation('mumbai')" class="demo-btn">📍 Set Mumbai as Location</button>
+        </div>
+    </header>
+
+    <div class="main-content">
+        <!-- Filter Sidebar -->
+        <div class="filter-sidebar">
+            <div class="filter-header">
+                <h3>🔍 Filters</h3>
+                <button class="clear-all-btn" onclick="clearAllFilters()">❌ Clear All</button>
+            </div>
+            
+            <!-- Price Filter -->
+            <div class="filter-group">
+                <h4>💰 Price Range (per hour)</h4>
+                <div class="price-inputs">
+                    <input type="number" id="min-price" placeholder="Min" min="0">
+                    <span>to</span>
+                    <input type="number" id="max-price" placeholder="Max" min="0">
+                </div>
+                <div class="price-presets">
+                    <button class="preset-btn" onclick="setPriceRange(0, 150)">Under ₹150</button>
+                    <button class="preset-btn" onclick="setPriceRange(150, 250)">₹150 - ₹250</button>
+                    <button class="preset-btn" onclick="setPriceRange(250, 350)">₹250+</button>
+                </div>
+            </div>
+            
+            <!-- Rating Filter -->
+            <div class="filter-group">
+                <h4>⭐ Rating</h4>
+                <div class="rating-options">
+                    <label><input type="checkbox" value="4" class="rating-filter"> 4⭐ & above</label>
+                    <label><input type="checkbox" value="3" class="rating-filter"> 3⭐ & above</label>
+                    <label><input type="checkbox" value="2" class="rating-filter"> 2⭐ & above</label>
+                </div>
+            </div>
+            
+            <!-- Distance Filter -->
+            <div class="filter-group" id="distance-filter" style="display:none;">
+                <h4>📍 Distance</h4>
+                <div class="distance-options">
+                    <label><input type="radio" name="distance" value="2"> Within 2km</label>
+                    <label><input type="radio" name="distance" value="5"> Within 5km</label>
+                    <label><input type="radio" name="distance" value="8" checked> Within 8km</label>
+                    <label><input type="radio" name="distance" value="15"> Within 15km</label>
+                </div>
+            </div>
+            
+            <!-- City Filter -->
+            <div class="filter-group">
+                <h4>🏢 City</h4>
+                <div class="city-options">
+                    <label><input type="checkbox" value="Coimbatore" class="city-filter"> Coimbatore</label>
+                    <label><input type="checkbox" value="Chennai" class="city-filter"> Chennai</label>
+                    <label><input type="checkbox" value="Bangalore" class="city-filter"> Bangalore</label>
+                    <label><input type="checkbox" value="Mumbai" class="city-filter"> Mumbai</label>
+                    <label><input type="checkbox" value="Delhi" class="city-filter"> Delhi</label>
+                </div>
+            </div>
+            
+            <!-- Amenities Filter -->
+            <div class="filter-group">
+                <h4>🏨 Amenities</h4>
+                <div class="amenity-options">
+                    <label><input type="checkbox" value="wifi" class="amenity-filter"> 📶 WiFi</label>
+                    <label><input type="checkbox" value="ac" class="amenity-filter"> ❄️ AC</label>
+                    <label><input type="checkbox" value="food" class="amenity-filter"> 🍽️ Food</label>
+                </div>
+            </div>
+            
+            <button class="apply-filters-btn" onclick="applyFilters()">✅ Apply Filters</button>
+        </div>
+        
+        <!-- Results Section -->
+        <div class="results-section">
+            <div class="results-header">
+                <div class="results-info">
+                    <div class="results-count" id="results-count">Showing all rooms</div>
+                    <div class="filter-status" id="filter-status"></div>
+                </div>
+                <div class="header-actions">
+                    <button class="show-all-rooms-btn" id="show-all-rooms-btn" onclick="showAllRooms()" style="display:none;">🔄 Show All Rooms</button>
+                    <div class="sort-options">
+                        <label>Sort by:</label>
+                        <select id="sort-select" onchange="sortRooms()">
+                            <option value="relevance">Relevance</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="rating">Rating: High to Low</option>
+                            <option value="distance">Distance: Near to Far</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Loading Animation -->
+            <div class="loading-overlay" id="loading-overlay" style="display:none;">
+                <div class="loading-spinner"></div>
+                <p>🔍 Filtering rooms...</p>
+            </div>
+            
+            <div class="rooms-container" id="rooms-list">
+                <!-- Rooms will be dynamically loaded here -->
+            </div>
+            
+            <!-- Active Filters Display -->
+            <div class="active-filters" id="active-filters" style="display:none;">
+                <h4>🏷️ Active Filters:</h4>
+                <div class="filter-tags" id="filter-tags"></div>
+            </div>
+            
+
+        </div>
+    </div>
+    
+    <!-- Photo Gallery Modal -->
+    <div id="photo-gallery-modal" class="photo-modal" style="display:none;">
+        <div class="photo-modal-content">
+            <span class="photo-close" onclick="closePhotoGallery()">&times;</span>
+            <div class="photo-gallery">
+                <button class="photo-nav prev" onclick="prevPhoto()">&lt;</button>
+                <img id="gallery-image" src="" alt="Room Photo">
+                <button class="photo-nav next" onclick="nextPhoto()">&gt;</button>
+            </div>
+            <div class="photo-counter">
+                <span id="photo-current">1</span> / <span id="photo-total">1</span>
+            </div>
+            <div class="photo-thumbnails" id="photo-thumbnails"></div>
+        </div>
+    </div>
+    
+    <script src="script-simple.js"></script>
+</body>
+</html>

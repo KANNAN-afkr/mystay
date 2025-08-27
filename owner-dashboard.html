@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyStay - Owner Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8&callback=initOwnerMap"></script>
+</head>
+<body>
+    <nav class="dashboard-nav">
+        <button class="back-btn" onclick="window.location.href='index.html'">← Back to Home</button>
+        <h2>🏢 Owner Dashboard</h2>
+        <div class="nav-buttons">
+            <button onclick="showSection('add-room')">➕ Add Room</button>
+            <button onclick="showSection('my-rooms')">🏠 My Rooms</button>
+            <button onclick="showSection('bookings')">📋 Bookings</button>
+            <button onclick="logout()">🚪 Logout</button>
+        </div>
+    </nav>
+
+    <div class="dashboard-content">
+        <!-- Add Room Section -->
+        <div id="add-room" class="section active">
+            <h3>Add New Room</h3>
+            <form id="addRoomForm" class="room-form">
+                <input type="text" id="roomName" placeholder="Room Name" required>
+                <input type="text" id="roomAddress" placeholder="Full Address" required>
+                
+                <select id="roomCity" required>
+                    <option value="">Select City</option>
+                    <option value="Coimbatore">Coimbatore</option>
+                    <option value="Chennai">Chennai</option>
+                    <option value="Bangalore">Bangalore</option>
+                    <option value="Mumbai">Mumbai</option>
+                    <option value="Delhi">Delhi</option>
+                </select>
+                
+                <input type="text" id="roomArea" placeholder="Area (e.g., BK Pudur, Bandra)" required>
+                <input type="number" id="hourlyRate" placeholder="Hourly Rate (₹)" required>
+                <input type="number" id="familyPackPrice" placeholder="Family Pack Price (₹)" required>
+                <input type="number" id="familyPackHours" placeholder="Family Pack Hours" value="24" required>
+                
+                <div class="photo-upload-section">
+                    <h4>📷 Upload Room Photos</h4>
+                    <input type="file" id="roomPhotos" accept="image/*" multiple>
+                    <div id="photo-preview" class="photo-preview"></div>
+                </div>
+                
+                <div class="amenities-section">
+                    <h4>🏨 Amenities</h4>
+                    <label><input type="checkbox" id="wifi" value="wifi"> 📶 WiFi</label>
+                    <label><input type="checkbox" id="ac" value="ac"> ❄️ AC</label>
+                    <label><input type="checkbox" id="food" value="food"> 🍽️ Food Available</label>
+                </div>
+                
+                <button type="submit">🏠 Add Room</button>
+            </form>
+        </div>
+
+        <!-- My Rooms Section -->
+        <div id="my-rooms" class="section">
+            <h3>My Listed Rooms</h3>
+            <div id="owner-rooms-list"></div>
+        </div>
+
+        <!-- Bookings Section -->
+        <div id="bookings" class="section">
+            <h3>Room Bookings</h3>
+            <div id="owner-bookings-list"></div>
+        </div>
+    </div>
+
+    <script src="owner-dashboard.js"></script>
+</body>
+</html>

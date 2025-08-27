@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyStay - Login</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-box">
+            <button class="back-btn" onclick="window.location.href='index.html'">← Back to Home</button>
+            <h1>🏠 MyStay Login</h1>
+            
+            <div class="user-type-selector">
+                <button class="user-type-btn active" data-type="user">👤 User</button>
+                <button class="user-type-btn" data-type="owner">🏢 Room Owner</button>
+                <button class="user-type-btn" data-type="admin">⚙️ Admin</button>
+            </div>
+
+            <form id="loginForm">
+                <input type="email" id="email" placeholder="Email" required>
+                <input type="password" id="password" placeholder="Password" required>
+                <button type="submit">Login</button>
+            </form>
+
+            <div class="demo-accounts">
+                <h4>Demo Accounts:</h4>
+                <p><strong>User:</strong> user@demo.com / user123</p>
+                <p><strong>Owner:</strong> owner@demo.com / owner123</p>
+                <p><strong>Admin:</strong> admin@demo.com / admin123</p>
+            </div>
+
+            <p>New user? <a href="register.html">Register here</a></p>
+        </div>
+    </div>
+
+    <script>
+        let selectedUserType = 'user';
+
+        document.querySelectorAll('.user-type-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.user-type-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                selectedUserType = this.dataset.type;
+            });
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            // Demo login logic
+            const demoAccounts = {
+                'user@demo.com': { password: 'user123', type: 'user', redirect: 'index.html' },
+                'owner@demo.com': { password: 'owner123', type: 'owner', redirect: 'owner-dashboard.html' },
+                'admin@demo.com': { password: 'admin123', type: 'admin', redirect: 'admin-dashboard.html' }
+            };
+
+            if (demoAccounts[email] && demoAccounts[email].password === password && demoAccounts[email].type === selectedUserType) {
+                localStorage.setItem('userType', selectedUserType);
+                localStorage.setItem('userEmail', email);
+                window.location.href = demoAccounts[email].redirect;
+            } else {
+                alert('Invalid credentials or wrong user type selected!');
+            }
+        });
+    </script>
+</body>
+</html>

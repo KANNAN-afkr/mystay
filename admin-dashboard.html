@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyStay - Admin Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="dashboard-nav">
+        <button class="back-btn" onclick="window.location.href='index.html'">← Back to Home</button>
+        <h2>⚙️ Admin Dashboard</h2>
+        <div class="nav-buttons">
+            <button onclick="showSection('overview')">📊 Overview</button>
+            <button onclick="showSection('pending')">⏳ Pending Approvals</button>
+            <button onclick="showSection('rooms')">🏠 All Rooms</button>
+            <button onclick="showSection('bookings')">📋 All Bookings</button>
+            <button onclick="showSection('users')">👥 Users</button>
+            <button onclick="logout()">🚪 Logout</button>
+        </div>
+    </nav>
+
+    <div class="dashboard-content">
+        <!-- Overview Section -->
+        <div id="overview" class="section active">
+            <h3>Platform Overview</h3>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h4>Total Rooms</h4>
+                    <p id="total-rooms">0</p>
+                </div>
+                <div class="stat-card">
+                    <h4>Pending Approvals</h4>
+                    <p id="pending-count" style="color: #ff6600;">0</p>
+                </div>
+                <div class="stat-card">
+                    <h4>Total Bookings</h4>
+                    <p id="total-bookings">0</p>
+                </div>
+                <div class="stat-card">
+                    <h4>Revenue</h4>
+                    <p id="total-revenue">₹0</p>
+                </div>
+            </div>
+            
+            <div class="city-stats">
+                <h3>Rooms by City</h3>
+                <div id="city-rooms-stats"></div>
+            </div>
+        </div>
+        
+        <!-- Pending Approvals Section -->
+        <div id="pending" class="section">
+            <h3>⏳ Pending Room Approvals</h3>
+            <div id="pending-rooms-list"></div>
+        </div>
+
+        <!-- All Rooms Section -->
+        <div id="rooms" class="section">
+            <h3>All Approved Rooms</h3>
+            <div class="room-filters" style="margin-bottom: 20px; padding: 15px; border: 1px solid #ddd; border-radius: 8px;">
+                <h4>Filter by City</h4>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button onclick="filterRoomsByCity('all')" class="filter-btn">🏢 All Cities</button>
+                    <button onclick="filterRoomsByCity('Mumbai')" class="filter-btn">🏢 Mumbai</button>
+                    <button onclick="filterRoomsByCity('Chennai')" class="filter-btn">🏢 Chennai</button>
+                    <button onclick="filterRoomsByCity('Bangalore')" class="filter-btn">🏢 Bangalore</button>
+                    <button onclick="filterRoomsByCity('Delhi')" class="filter-btn">🏢 Delhi</button>
+                    <button onclick="filterRoomsByCity('Coimbatore')" class="filter-btn">🏢 Coimbatore</button>
+                    <button onclick="filterRoomsByCity('Pune')" class="filter-btn">🏢 Pune</button>
+                    <button onclick="filterRoomsByCity('Hyderabad')" class="filter-btn">🏢 Hyderabad</button>
+                </div>
+            </div>
+            <div id="admin-rooms-list"></div>
+        </div>
+
+        <!-- All Bookings Section -->
+        <div id="bookings" class="section">
+            <h3>All Bookings</h3>
+            <div class="booking-filters" style="margin-bottom: 20px; padding: 15px; border: 1px solid #ddd; border-radius: 8px;">
+                <h4>Filter Bookings</h4>
+                <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                    <button onclick="filterBookings('today')" class="filter-btn">📅 Today</button>
+                    <button onclick="filterBookings('yesterday')" class="filter-btn">📅 Yesterday</button>
+                    <button onclick="filterBookings('week')" class="filter-btn">📅 This Week</button>
+                    <button onclick="filterBookings('all')" class="filter-btn">📅 All Bookings</button>
+                    <input type="date" id="date-from" style="margin-left: 20px;">
+                    <span>to</span>
+                    <input type="date" id="date-to">
+                    <button onclick="filterBookingsByRange()" class="filter-btn">🔍 Filter Range</button>
+                </div>
+            </div>
+            <div id="admin-bookings-list"></div>
+        </div>
+
+        <!-- Users Section -->
+        <div id="users" class="section">
+            <h3>User Management</h3>
+            <div id="admin-users-list"></div>
+        </div>
+    </div>
+
+    <script src="admin-dashboard.js"></script>
+</body>
+</html>

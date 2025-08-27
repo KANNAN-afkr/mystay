@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyStay - Booking Confirmed</title>
+    <link rel="stylesheet" href="styles.css">
+    <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8&callback=initConfirmationMap"></script>
+</head>
+<body>
+    <div class="confirmation-container">
+        <div class="success-icon">✅</div>
+        <h1>Booking Confirmed!</h1>
+        <div class="booking-summary" id="booking-details"></div>
+        
+        <div class="location-section">
+            <h3>📍 Room Location</h3>
+            <p class="location-info">📍 ${bookingDetails.address}, ${bookingDetails.city}</p>
+            <div class="directions-buttons">
+                <button class="directions-btn" id="get-directions">🧭 Open in Google Maps</button>
+                <button class="directions-btn" id="get-directions-nearby" style="margin-left: 10px; background: #28a745;">🗺️ Find Nearby Places</button>
+            </div>
+        </div>
+        
+        <div class="action-buttons">
+            <button class="primary-btn" onclick="viewInvoice()">📊 View Invoice</button>
+            <button class="secondary-btn" onclick="window.location.href='index.html'">🏠 Book Another Room</button>
+        </div>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const bookingDetails = {
+            name: urlParams.get('name'),
+            address: urlParams.get('address'),
+            city: urlParams.get('city'),
+            type: urlParams.get('type'),
+            hours: urlParams.get('hours'),
+            price: urlParams.get('price'),
+            lat: parseFloat(urlParams.get('lat')),
+            lng: parseFloat(urlParams.get('lng'))
+        };
+
+        const bookingId = '#MS' + Math.random().toString(36).substr(2, 6).toUpperCase();
+        const checkIn = new Date();
+        const checkOut = new Date(checkIn.getTime() + (bookingDetails.hours * 60 * 60 * 1000));
+
+        document.getElementById('booking-details').innerHTML = `
+            <div class="detail-row">
+                <span class="label">🏨 Room:</span>
+                <span class="value">${bookingDetails.name}</span>
+            </div>
+            <div class="detail-row">
+                <span class="label">📍 Location:</span>
+                <span class="value">${bookingDetails.address}, ${bookingDetails.city}</span>
+            </div>
+            <div class="detail-row">
+                <span class="label">📅 Check-in:</span>
+                <span class="value">${checkIn.toLocaleString()}</span>
+            </div>
+            <div class="detail-row">
+                <span class="label">📅 Check-out:</span>
+                <span class="value">${checkOut.toLocaleString()}</span>
+            </div>
+            <div class="detail-row">
+                <span class="label">⏰ Duration:</span>
+                <span class="value">${bookingDetails.hours} hours (${bookingDetails.type})</span>
+            </div>
+            <div class="detail-row total">
+                <span class="label">💰 Total Amount:</span>
+                <span class="value">₹${bookingDetails.price}</span>
+            </div>
+            <div class="detail-row">
+                <span class="label">🎫 Booking ID:</span>
+                <span class="value booking-id">${bookingId}</span>
+            </div>
+        `;
+        
+        // Get directions functionality
+        document.getElementById('get-directions').addEventListener('click', function() {
+            // Get room coordinates
+            let roomLat = bookingDetails.lat || 13.0827;
+            let roomLng = bookingDetails.lng || 80.2707;
+            
+            // If no coordinates, find from room data
+            if (!bookingDetails.lat || !bookingDetails.lng) {
+                const allRooms = [
+                    { name: "Cozy Stay Chennai", lat: 13.0827, lng: 80.2707 },
+                    { name: "Urban Hostel Bangalore", lat: 12.9716, lng: 77.5946 },
+                    { name: "Budget Inn Mumbai", lat: 19.0760, lng: 72.8777 },
+                    { name: "Comfort Lodge Delhi", lat: 28.6139, lng: 77.2090 }
+                ];
+                
+                const ownerRooms = JSON.parse(localStorage.getItem('allRooms') || '[]');
+                const allAvailableRooms = [...allRooms, ...ownerRooms];
+                
+                const bookedRoom = allAvailableRooms.find(room => room.name === bookingDetails.name);
+                if (bookedRoom) {
+                    roomLat = bookedRoom.lat;
+                    roomLng = bookedRoom.lng;
+                }
+            }
+            
+            // Open Google Maps with directions
+            const googleMapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${roomLat},${roomLng}`;
+            window.open(googleMapsUrl, '_blank');
+        });
+        
+        // Find nearby places functionality
+        document.getElementById('get-directions-nearby').addEventListener('click', function() {
+            let roomLat = bookingDetails.lat || 13.0827;
+            let roomLng = bookingDetails.lng || 80.2707;
+            
+            const nearbyUrl = `https://www.google.com/maps/search/restaurants+atm+hospital+pharmacy/@${roomLat},${roomLng},15z`;
+            window.open(nearbyUrl, '_blank');
+        });
+        
+        function viewInvoice() {
+            const currentParams = new URLSearchParams(window.location.search);
+            window.location.href = `invoice.html?${currentParams.toString()}`;
+        }
+        
+        function initConfirmationMap() {
+            // Empty function for API callback
+        }
+    </script>
+</body>
+</html>
